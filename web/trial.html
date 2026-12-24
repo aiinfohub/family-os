@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f2f2f6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png"><title>Trial · Family OS</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<nav class="tabs" aria-label="Main"><a class="brand" href="/">Family OS</a><a href="/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V19a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span>Home</span></a><a href="/brief.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4"/></svg><span>Plans</span></a><a href="/photos.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5h2.8l1.6-2.5h6.2l1.6 2.5h2.8a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5V9a1.5 1.5 0 0 1 1.5-1.5z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span>Photos</span></a><a href="/settings.html" aria-current=page><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></a></nav>
+<main class="page">
+<header class="page-head"><h1>Trial check-in</h1><p class="lede">A minute each evening: was the help worth the effort?</p></header>
+<section aria-labelledby="daily-title"><h2 id="daily-title" class="section-title">Today</h2><form id="trial-form" class="group">
+<label for="day">Day</label><input id="day" type="date" required>
+<label for="effort">Minutes spent on notes, photos and fixes</label><input id="effort" type="number" min="0" max="180" step="0.5" inputmode="decimal" required>
+<label for="changed">Did a suggestion change what you did?</label><select id="changed" required><option value="">Choose</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Not sure</option></select>
+<label for="problems">Anything wrong, unneeded or badly timed?</label><textarea id="problems" maxlength="2000" rows="2" placeholder="Optional"></textarea>
+<label for="missed">What help was missing?</label><textarea id="missed" maxlength="2000" rows="2" placeholder="Optional"></textarea>
+<div class="row end"><button type="submit" class="primary">Save check-in</button></div><p id="trial-status" role="status"></p><p class="fine">Saving again for the same day updates it.</p></form></section>
+<section class="section" aria-labelledby="morning-title"><h2 id="morning-title" class="section-title">This morning</h2><form id="morning-form" class="group">
+<label for="morning-day">Morning of</label><input id="morning-day" type="date" required>
+<label for="morning-item">If you scrambled, what for?</label><input id="morning-item" maxlength="100" placeholder="Optional, like socks">
+<label for="morning-minutes">Minutes it cost</label><input id="morning-minutes" type="number" min="0" max="180" step="0.5" inputmode="decimal" placeholder="Optional">
+<label for="morning-suggestion">Was it about a suggestion?</label><select id="morning-suggestion"><option value="">No particular suggestion</option></select>
+<div class="choice"><button type="submit" value="smooth" class="primary">Smooth</button><button type="submit" value="scramble">Scrambled</button></div>
+<p id="morning-status" role="status"></p><div id="morning-entries"></div></form></section>
+<section class="section" aria-labelledby="sofar-title"><h2 id="sofar-title" class="section-title">So far</h2><div class="group"><p id="trial-summary"></p><div id="trial-entries"></div><p class="fine">Your own reports, not measured time savings.</p></div></section>
+</main>
+<script src="/trial.js"></script>
+</body></html>

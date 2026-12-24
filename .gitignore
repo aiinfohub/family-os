@@ -1,0 +1,15 @@
+# Your household: never publish any of this
+data/
+logs/
+*.db
+*.db-*
+*.pem
+passcode*
+*.env
+
+# Programs and models you download yourself
+tools/
+
+__pycache__/
+*.py[cod]
+.venv/

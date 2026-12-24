@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f2f2f6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png"><title>Sign in · Family OS</title><link rel="stylesheet" href="/styles.css"></head>
+<body><main class="signin"><form id="login-form" class="group">
+<h1>Family OS</h1><p class="support" style="margin:0 0 8px">Enter the household passcode. This device stays signed in for 30 days.</p>
+<label for="passcode">Passcode</label><input id="passcode" type="password" autocomplete="current-password" required>
+<button type="submit" class="primary">Open</button><p id="login-status" role="status" aria-live="polite"></p></form></main><script>
+document.getElementById('login-form').onsubmit=async event=>{event.preventDefault();const status=document.getElementById('login-status');status.textContent='Checking…';
+try{const response=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({passcode:document.getElementById('passcode').value})});
+if(response.ok){location.href='/';return}status.textContent=(await response.json()).error||'Could not sign in.'}catch(error){status.textContent='Could not reach Family OS.'}};
+</script></body></html>

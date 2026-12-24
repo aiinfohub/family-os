@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f2f2f6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png"><title>Photos · Family OS</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<nav class="tabs" aria-label="Main"><a class="brand" href="/">Family OS</a><a href="/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V19a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span>Home</span></a><a href="/brief.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4"/></svg><span>Plans</span></a><a href="/photos.html" aria-current=page><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5h2.8l1.6-2.5h6.2l1.6 2.5h2.8a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5V9a1.5 1.5 0 0 1 1.5-1.5z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span>Photos</span></a><a href="/settings.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></a></nav>
+<main class="page">
+<header class="page-head"><h1>Photos</h1><p class="lede">Show Family OS a room, and it remembers where things were last seen.</p></header>
+<section aria-labelledby="find-title"><h2 id="find-title" class="sr-only">Find an item</h2>
+<form id="lookup" class="composer"><label class="sr-only" for="item-query">Item name</label><input id="item-query" placeholder="Find an item" required autocomplete="off"><button class="primary">Find</button></form>
+<p id="lookup-result" role="status" class="talk-hint"></p></section>
+<section class="section" aria-labelledby="photo-title"><h2 id="photo-title">Add a photo</h2><div class="group">
+<form id="photo-form"><label for="room">Room</label><input id="room" maxlength="100" placeholder="Living room" required>
+<div class="row"><label class="button primary" for="camera">Take photo</label><input id="camera" class="sr-only" type="file" accept="image/*" capture="environment"><label class="button" for="photo-file">Choose from gallery</label><input id="photo-file" class="sr-only" type="file" accept="image/*"></div>
+<p id="picked" class="support" style="margin:8px 0 0"></p>
+<label for="captured">Taken</label><input id="captured" type="datetime-local" required>
+<div class="row end"><button class="primary">Open photo</button></div></form>
+<label for="saved-photos">Or reopen a saved photo</label><select id="saved-photos"><option value="">Choose a saved photo</option></select>
+<img id="preview" alt="The room photo being reviewed" hidden></div></section>
+<section class="section" aria-labelledby="review-title"><h2 id="review-title">What's in the photo</h2><div class="group">
+<p class="support" style="margin:0">Let Family OS suggest the items it sees, then fix any mistakes before saving. Use the same name for an item every time.</p>
+<div class="row"><button id="detect" disabled>Suggest items</button><button id="add" disabled>Add an item</button></div>
+<datalist id="known-items"></datalist><div id="items"></div>
+<div class="row"><button id="save" class="primary" disabled>Save items</button><button id="delete-photo" class="danger" disabled>Delete photo</button><button id="release" class="quiet">Free graphics memory</button></div>
+<p id="photo-status" role="status" aria-live="polite"></p></div></section>
+<section class="section" aria-label="Teach Family OS">
+<details class="group"><summary>Things worth tracking</summary><p class="support" style="margin:0 0 4px">Name the things that matter once, so they get the same name every time and plans know what each is for.</p>
+<form id="item-form"><label for="item-name">Name</label><input id="item-name" maxlength="60" placeholder="swim bag" required><label for="item-look">What it looks like</label><input id="item-look" maxlength="200" placeholder="red drawstring bag" required><label for="item-use">Used for (optional)</label><input id="item-use" maxlength="200" placeholder="Maya's swimming class"><div class="row end"><button class="primary">Save item</button></div></form><ul id="tracked"></ul></details>
+<details class="group"><summary>Describe a room</summary><p class="support" style="margin:0 0 4px">Say where the furniture is, in your own words, so places are named the same way each time.</p>
+<form id="room-form"><label for="layout-room">Room</label><input id="layout-room" maxlength="100" placeholder="Laundry room" required><label for="layout-text">What's in it</label><textarea id="layout-text" maxlength="400" rows="3" placeholder="Washing machine on the left, dryer on the right, shelf above them, hook on the right wall"></textarea><div class="row end"><button class="primary">Save room</button></div></form><p id="room-status" role="status"></p></details>
+</section>
+</main>
+<script src="/photos.js"></script>
+</body></html>

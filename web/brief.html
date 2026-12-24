@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f2f2f6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png"><title>Plans · Family OS</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<nav class="tabs" aria-label="Main"><a class="brand" href="/">Family OS</a><a href="/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V19a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span>Home</span></a><a href="/brief.html" aria-current=page><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4"/></svg><span>Plans</span></a><a href="/photos.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5h2.8l1.6-2.5h6.2l1.6 2.5h2.8a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5V9a1.5 1.5 0 0 1 1.5-1.5z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span>Photos</span></a><a href="/settings.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></a></nav>
+<main class="page">
+<header class="page-head"><h1>Plans</h1><p class="lede">Tomorrow, the things it needs, and busy days ahead.</p></header>
+<section aria-labelledby="tomorrow-title"><h2 id="tomorrow-title" class="sr-only">Tomorrow</h2><div class="group"><div id="say" class="say" aria-live="polite"></div><div class="row"><button id="speak" type="button" class="primary">Read aloud</button></div></div></section>
+<section class="section" aria-labelledby="week-title"><h2 id="week-title">This week</h2><div id="week" class="week"></div></section>
+<section class="section" aria-labelledby="add-event-title"><h2 id="add-event-title">Add a plan</h2>
+<form id="event-form" class="group"><label for="event-title">What</label><input id="event-title" maxlength="80" placeholder="Maya's swimming class" required>
+<label for="event-date">Date</label><input id="event-date" type="date" required><label for="event-time">Time (optional)</label><input id="event-time" type="time">
+<label class="check"><input id="event-weekly" type="checkbox">Repeats every week</label><div class="row end"><button class="primary">Add plan</button></div><p id="brief-status" role="status" aria-live="polite"></p></form>
+<p class="section-note" style="margin-top:12px">Plans are matched to the things they need through what each item is used for, set on the <a href="/photos.html">Photos</a> page.</p></section>
+</main>
+<script src="/voice.js"></script><script src="/brief.js"></script>
+</body></html>
