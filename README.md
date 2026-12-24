@@ -6,9 +6,9 @@ Every family has a hundred things going on. Family OS helps with the small ones:
 
 You take a photo of a room with your phone. An AI model on your PC lists what it sees and where. Later you ask "Where are my keys?" and it tells you where they were last seen, and when. Add your plans, and in the evening it tells you what tomorrow needs and where those things are.
 
-[![Watch the one-minute video](docs/video-cover.jpg)](docs/family-os.mp4)
+https://github.com/user-attachments/assets/6cffe141-36bd-4352-8a77-82c35f3fa2b2
 
-*Click the picture for the one-minute video. It is an animation of the idea, not a recording of the app.*
+*This one-minute video is an animation of the idea, not a recording of the app. [Download the full-size version](docs/family-os.mp4?raw=1).*
 
 ## What it looks like
 
